@@ -1,0 +1,17 @@
+services:
+  ema-erp-connectors:
+    build: .
+    container_name: ema-erp-connectors
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3096:3096"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    networks:
+      - ema-shopify_default
+
+networks:
+  ema-shopify_default:
+    external: true
